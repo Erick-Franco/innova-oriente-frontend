@@ -1,0 +1,8 @@
+import { useEffect } from 'react'
+import type { ReactNode } from 'react'
+import { X } from 'lucide-react'
+import type { Action } from '../types/modules'
+
+export function ActionConfirmation({ action, onCancel, onConfirm }: { action: Action; onCancel: () => void; onConfirm: () => void }) { const label = action.suffix === '/aprobar' ? 'Confirmar aprobación' : action.suffix === '/anular' ? 'Confirmar anulación' : action.suffix === '/rechazar' ? 'Confirmar rechazo' : `Confirmar ${action.label.toLowerCase()}`; return <div className="action-confirmation"><p>{action.confirm || `¿Deseas continuar con la acción “${action.label.toLowerCase()}”?`}</p><div className="modal-actions"><button type="button" className="button button-light" onClick={onCancel}>Cancelar</button><button type="button" className={`button ${action.tone === 'danger' ? 'button-danger' : 'button-primary'}`} onClick={onConfirm}>{label}</button></div></div> }
+
+export function Modal({ title, subtitle, onClose, children }: { title: string; subtitle: string; onClose: () => void; children: ReactNode }) { useEffect(() => { const handler = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler) }, [onClose]); return <div className="modal-backdrop" onMouseDown={e => e.target === e.currentTarget && onClose()}><section className="modal"><div className="modal-header"><div><div className="eyebrow muted">INNOVA ORIENTE</div><h2>{title}</h2><p>{subtitle}</p></div><button className="icon-button" onClick={onClose}><X size={19} /></button></div>{children}</section></div> }

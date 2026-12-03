@@ -29,8 +29,37 @@ La navegación usa `usuario.permisos`. Si el backend devuelve `debe_cambiar_pass
 
 Los decimales se conservan como cadenas y `decimal.js` se usa para construir importes sin convertirlos a punto flotante. La API sigue siendo la autoridad para permisos y reglas de negocio; sus errores se muestran en la interfaz.
 
+## Estructura del frontend
+
+```text
+src/
+  app/                 composición de aplicación y navegación
+  features/            pantallas, registry y configuración por dominio
+    auth/              login y cambio obligatorio de contraseña
+    partners/          clientes y proveedores
+    catalog/           productos, marcas, categorías y unidades
+    sales/             cotizaciones y pedidos
+    inventory/         existencias, alertas, ajustes y Kárdex
+    logistics/         despachos, compras y recepciones
+    billing/           comprobantes y cobranzas
+    analytics/         calidad, reportes y auditoría
+    administration/    usuarios, consultas, respaldos y parámetros
+    dashboard/         panel e indicadores
+    portal/            búsqueda global
+    records/           tabla dinámica, formularios y acciones de registros
+    web/               catálogo institucional público
+  shared/
+    styles/            hojas globales de la aplicación
+    api/               cliente HTTP, token y descargas
+    lib/               formato de importes/fechas y errores
+    types/             contratos compartidos
+    ui/                controles compartidos
+```
+
+La configuración de cada dominio vive con su feature; `src/features/registry.ts` solo reúne esas definiciones para navegación y búsqueda. Los datos obtenidos de la API se cargan en hooks de feature (`useModuleRecords`, `useDashboardData`). El estado de interfaz —búsqueda local, orden, modal y filtros— queda en las páginas o componentes que lo presentan. Las llamadas HTTP comunes y el token pertenecen a `shared/api`.
+
 ## Formularios operativos
 
-Algunas pantallas piden IDs de registros y listas de detalle en JSON, de acuerdo con los contratos de la API. Los IDs se consultan en sus módulos correspondientes. Para líneas de cotización, ajustes y compras, el formulario muestra el formato JSON esperado en sus etiquetas o ayudas. Las importaciones usan las plantillas del repositorio backend.
+Los formularios usan selectores para elegir clientes, productos, proveedores, almacenes y pedidos existentes. Las líneas de cotización, compra y ajuste se editan como filas; no es necesario escribir el JSON manualmente. Las importaciones usan las plantillas CSV del repositorio backend y se validan como una operación completa.
 
 El PDF de cotización, la guía de remisión y los documentos internos se descargan desde la aplicación. El envío por correo o WhatsApp sigue siendo manual, como indica la guía funcional.

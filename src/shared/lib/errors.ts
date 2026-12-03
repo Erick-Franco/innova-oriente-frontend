@@ -1,0 +1,3 @@
+import { ApiError } from '../api'
+
+export function errorText(error: unknown) { if (error instanceof ApiError) { if (error.status === 401) return 'Correo o contraseña incorrectos, o la sesión expiró.'; if (error.status === 403) return 'Tu usuario no tiene permiso para realizar esta acción.'; if (error.status === 404) return error.message || 'El registro solicitado no existe.'; if (error.status === 409) return error.message; if (error.status === 422 && error.rows?.length) return `${error.message}\n${error.rows.map(x => `Fila ${x.fila}: ${x.error}`).join('\n')}`; if (error.status === 423) return error.message || 'Cuenta bloqueada. Solicita el desbloqueo a Sistemas.'; return error.message } return error instanceof Error ? error.message : 'Ocurrió un error de conexión.' }
